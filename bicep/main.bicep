@@ -102,7 +102,7 @@ module node1 'br/public:avm/res/compute/virtual-machine:0.22.2' = {
       timeZone: 'W. Europe Standard Time'
       status: 'Enabled'
     }
-    vmSize: 'Standard_B2ms'
+    vmSize: 'standard_b2as_v2'
     adminUsername: 'azureuser'
     patchMode: 'ImageDefault'
     provisionVMAgent: true
@@ -163,7 +163,7 @@ module node2 'br/public:avm/res/compute/virtual-machine:0.22.2' = {
       timeZone: 'W. Europe Standard Time'
       status: 'Enabled'
     }
-    vmSize: 'Standard_B2ms'
+    vmSize: 'standard_b2as_v2'
     adminUsername: 'azureuser'
     patchMode: 'ImageDefault'
     provisionVMAgent: true
@@ -224,7 +224,7 @@ module node3 'br/public:avm/res/compute/virtual-machine:0.22.2' = {
       timeZone: 'W. Europe Standard Time'
       status: 'Enabled'
     }
-    vmSize: 'Standard_B2ms'
+    vmSize: 'standard_b2as_v2'
     adminUsername: 'azureuser'
     patchMode: 'ImageDefault'
     provisionVMAgent: true
@@ -289,7 +289,7 @@ module controlnode 'br/public:avm/res/compute/virtual-machine:0.22.2' = {
       timeZone: 'W. Europe Standard Time'
       status: 'Enabled'
     }
-    vmSize: 'Standard_B2ms'
+    vmSize: 'standard_b2as_v2'
     adminUsername: 'azureuser'
     patchMode: 'ImageDefault'
     provisionVMAgent: true

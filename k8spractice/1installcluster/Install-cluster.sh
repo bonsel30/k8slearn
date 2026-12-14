@@ -77,30 +77,31 @@ sudo chmod 644 /etc/apt/sources.list.d/kubernetes.list   #helps tools such as co
 #Update the package list and use apt-cache policy to inspect versions available in the repository
 sudo apt-get update
 apt-cache policy kubelet | head -n 20 
-# kubelet:
-#   Installed: (none)
-#   Candidate: 1.36.6-1.1
-#   Version table:
-#      1.36.6-1.1 500
-#         500 https://pkgs.k8s.io/core:/stable:/v1.36/deb  Packages
-#      1.36.5-1.1 500
-#         500 https://pkgs.k8s.io/core:/stable:/v1.36/deb  Packages
-#      1.36.4-1.1 500
-#         500 https://pkgs.k8s.io/core:/stable:/v1.36/deb  Packages
-#      1.36.3-1.1 500
-#         500 https://pkgs.k8s.io/core:/stable:/v1.36/deb  Packages
-#      1.36.2-2.1 500
-#         500 https://pkgs.k8s.io/core:/stable:/v1.36/deb  Packages
-#      1.36.1-1.1 500
-#         500 https://pkgs.k8s.io/core:/stable:/v1.36/deb  Packages
-#      1.36.0-1.1 500
-#         500 https://pkgs.k8s.io/core:/stable:/v1.36/deb  Packages
-
+kubelet:
+  Installed: (none)
+  Candidate: 1.36.8-1.1
+  Version table:
+     1.36.8-1.1 500
+        500 https://pkgs.k8s.io/core:/stable:/v1.36/deb  Packages
+     1.36.7-1.1 500
+        500 https://pkgs.k8s.io/core:/stable:/v1.36/deb  Packages
+     1.36.6-1.1 500
+        500 https://pkgs.k8s.io/core:/stable:/v1.36/deb  Packages
+     1.36.5-1.1 500
+        500 https://pkgs.k8s.io/core:/stable:/v1.36/deb  Packages
+     1.36.4-1.1 500
+        500 https://pkgs.k8s.io/core:/stable:/v1.36/deb  Packages
+     1.36.3-1.1 500
+        500 https://pkgs.k8s.io/core:/stable:/v1.36/deb  Packages
+     1.36.2-2.1 500
+        500 https://pkgs.k8s.io/core:/stable:/v1.36/deb  Packages
+     1.36.1-1.1 500
+        500 https://pkgs.k8s.io/core:/stable:/v1.36/deb  Packages
 sudo apt update
 #Install the required packages, if needed we can request a specific version. 
 #Use this version because in a later course we will upgrade the cluster to a newer version.
 #Try to pick one version back because later in this series, we'll run an upgrade
-VERSION=1.36.5-1.1
+VERSION=1.36.7-1.1
 sudo apt-get install -y kubelet=$VERSION kubeadm=$VERSION kubectl=$VERSION 
 
 #Prevent automatic updates
@@ -123,9 +124,9 @@ sudo chown $(id -u):$(id -g) $HOME/.kube/config
 #Calico
 #https://docs.tigera.io/calico/latest/getting-started/kubernetes/quickstart
 # If your cluster is based on Kubernetes 1.36 or later:
-kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.33.0/manifests/v3_projectcalico_org.yaml
-kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.33.0/manifests/tigera-operator.yaml
-  # kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.33.0/manifests/custom-resources.yaml
+kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.33.1/manifests/v3_projectcalico_org.yaml
+kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.33.1/manifests/tigera-operator.yaml
+  # kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.33.1/manifests/custom-resources.yaml
 kubectl create -f https://raw.githubusercontent.com/bonsel30/k8slearn/refs/heads/main/k8spractice/1installcluster/calico-vxlan/customresources.yaml
 
 watch kubectl get tigerastatus

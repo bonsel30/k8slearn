@@ -353,6 +353,7 @@ module nsg 'br/public:avm/res/network/network-security-group:0.5.3' = {
           sourceAddressPrefixes: [
             subnetIpRange
             PublicIPLearner
+            PublicIpOffice
           ]
         }
       }

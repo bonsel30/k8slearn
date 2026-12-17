@@ -55,7 +55,8 @@ sudo systemctl enable containerd
 # #Comment out swap in fstab to make it persistent:
 # sudo sed -i '/ swap / s/^\(.*\)$/#\1/g' /etc/fstab
 
-sudo apt-get update
+sudo systemctl restart containerd
+sudo systemctl enable containerd
 #apt-transport-https may be a dummy package; if so, you can skip that package
 #apt-transport-https is an APT transport method that allows software package managers to download packages and updates from repositories via the encrypted HTTPS protocol (HTTP over TLS)
 #ca-certificates pakket op Debian- en Ubuntu-gebaseerde Linux-systemen bevat de veelgebruikte certificeringsinstantie-certificaten (CA-certificaten) 
@@ -77,26 +78,26 @@ sudo chmod 644 /etc/apt/sources.list.d/kubernetes.list   #helps tools such as co
 #Update the package list and use apt-cache policy to inspect versions available in the repository
 sudo apt-get update
 apt-cache policy kubelet | head -n 20 
-kubelet:
-  Installed: (none)
-  Candidate: 1.36.8-1.1
-  Version table:
-     1.36.8-1.1 500
-        500 https://pkgs.k8s.io/core:/stable:/v1.36/deb  Packages
-     1.36.7-1.1 500
-        500 https://pkgs.k8s.io/core:/stable:/v1.36/deb  Packages
-     1.36.6-1.1 500
-        500 https://pkgs.k8s.io/core:/stable:/v1.36/deb  Packages
-     1.36.5-1.1 500
-        500 https://pkgs.k8s.io/core:/stable:/v1.36/deb  Packages
-     1.36.4-1.1 500
-        500 https://pkgs.k8s.io/core:/stable:/v1.36/deb  Packages
-     1.36.3-1.1 500
-        500 https://pkgs.k8s.io/core:/stable:/v1.36/deb  Packages
-     1.36.2-2.1 500
-        500 https://pkgs.k8s.io/core:/stable:/v1.36/deb  Packages
-     1.36.1-1.1 500
-        500 https://pkgs.k8s.io/core:/stable:/v1.36/deb  Packages
+# kubelet:
+#   Installed: (none)
+#   Candidate: 1.36.8-1.1
+#   Version table:
+#      1.36.8-1.1 500
+#         500 https://pkgs.k8s.io/core:/stable:/v1.36/deb  Packages
+#      1.36.7-1.1 500
+#         500 https://pkgs.k8s.io/core:/stable:/v1.36/deb  Packages
+#      1.36.6-1.1 500
+#         500 https://pkgs.k8s.io/core:/stable:/v1.36/deb  Packages
+#      1.36.5-1.1 500
+#         500 https://pkgs.k8s.io/core:/stable:/v1.36/deb  Packages
+#      1.36.4-1.1 500
+#         500 https://pkgs.k8s.io/core:/stable:/v1.36/deb  Packages
+#      1.36.3-1.1 500
+#         500 https://pkgs.k8s.io/core:/stable:/v1.36/deb  Packages
+#      1.36.2-2.1 500
+#         500 https://pkgs.k8s.io/core:/stable:/v1.36/deb  Packages
+#      1.36.1-1.1 500
+#         500 https://pkgs.k8s.io/core:/stable:/v1.36/deb  Packages
 sudo apt update
 #Install the required packages, if needed we can request a specific version. 
 #Use this version because in a later course we will upgrade the cluster to a newer version.
